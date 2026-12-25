@@ -11,7 +11,7 @@ use crate::defaults;
 pub struct StatusCacheConfig {
     /// Time-to-live for a cache entry.
     #[serde(default = "defaults::status_cache_ttl")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub ttl: Duration,
 
     /// Maximum number of entries.

@@ -547,7 +547,7 @@ fn convert_servers_dir(v1: &V1InfrarustConfig, warnings: &mut Warnings) -> PathB
 fn convert_keepalive(v1: &V1InfrarustConfig) -> KeepaliveConfig {
     v1.keep_alive_timeout
         .as_ref()
-        .and_then(|s| humantime::parse_duration(s).ok())
+        .and_then(|s| crate::duration::parse_duration(s).ok())
         .map(|time| KeepaliveConfig {
             time,
             ..KeepaliveConfig::default()
@@ -566,7 +566,7 @@ fn convert_rate_limit(v1: &V1InfrarustConfig) -> RateLimitConfig {
             window: rl
                 .window_length
                 .as_ref()
-                .and_then(|s| humantime::parse_duration(s).ok())
+                .and_then(|s| crate::duration::parse_duration(s).ok())
                 .unwrap_or_else(crate::defaults::rate_limit_window),
             ..RateLimitConfig::default()
         })

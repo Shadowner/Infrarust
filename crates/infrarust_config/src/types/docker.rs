@@ -23,12 +23,12 @@ pub struct DockerProviderConfig {
 
     /// Fallback polling interval.
     #[serde(default = "defaults::docker_poll_interval")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub poll_interval: Duration,
 
     /// Reconnection delay after Docker daemon disconnection.
     #[serde(default = "defaults::docker_reconnect_delay")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub reconnect_delay: Duration,
 
     /// Domains containers may claim through `infrarust.domains`. Entries accept

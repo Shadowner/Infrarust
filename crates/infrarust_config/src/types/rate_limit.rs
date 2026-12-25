@@ -18,7 +18,7 @@ pub struct RateLimitConfig {
 
     /// Window duration for logins.
     #[serde(default = "defaults::rate_limit_window")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub window: Duration,
 
     /// Separate limit for status pings (more permissive).
@@ -27,7 +27,7 @@ pub struct RateLimitConfig {
 
     /// Window duration for status pings.
     #[serde(default = "defaults::rate_limit_status_window")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub status_window: Duration,
 }
 

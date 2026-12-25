@@ -36,9 +36,9 @@ impl InfrarustFormatter {
 
     fn timestamp(&self) -> String {
         if self.interactive() {
-            chrono::Local::now().format("%H:%M:%S").to_string()
+            jiff::ZonedDateTime::now().strftime("%H:%M:%S").to_string()
         } else {
-            humantime::format_rfc3339_seconds(std::time::SystemTime::now()).to_string()
+            format!("{:.0}", jiff::Timestamp::now())
         }
     }
 

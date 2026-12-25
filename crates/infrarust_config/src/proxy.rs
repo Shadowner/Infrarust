@@ -62,7 +62,7 @@ pub struct ProxyConfig {
 
     /// Backend connection timeout
     #[serde(default = "defaults::connect_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub connect_timeout: Duration,
 
     /// Maximum backend addresses tried before giving up on a connection.

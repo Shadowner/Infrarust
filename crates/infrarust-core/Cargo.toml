@@ -58,8 +58,7 @@ toml_edit = { workspace = true }
 reqwest = { workspace = true }
 wildmatch = { workspace = true }
 console = { workspace = true }
-chrono = { workspace = true }
-humantime = { workspace = true }
+jiff = { workspace = true }
 flate2 = { workspace = true }
 
 # Hot-path timing (optional, `bench-timing` feature)

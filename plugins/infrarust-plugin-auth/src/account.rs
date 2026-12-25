@@ -1,7 +1,7 @@
 use std::fmt;
 use std::net::IpAddr;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -68,8 +68,8 @@ impl PasswordHash {
 pub struct PremiumInfo {
     pub mojang_uuid: Uuid,
     pub force_cracked: bool,
-    pub first_premium_login: DateTime<Utc>,
-    pub last_premium_login: Option<DateTime<Utc>>,
+    pub first_premium_login: Timestamp,
+    pub last_premium_login: Option<Timestamp>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -77,8 +77,8 @@ pub struct AuthAccount {
     pub username: Username,
     pub display_name: DisplayName,
     pub password_hash: Option<PasswordHash>,
-    pub registered_at: DateTime<Utc>,
-    pub last_login: Option<DateTime<Utc>>,
+    pub registered_at: Timestamp,
+    pub last_login: Option<Timestamp>,
     pub last_ip: Option<IpAddr>,
     pub login_count: u64,
     #[serde(default)]

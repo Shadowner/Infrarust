@@ -63,7 +63,7 @@ pub struct MetricsConfig {
 
     /// Metrics export interval.
     #[serde(default = "defaults::metrics_export_interval")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub export_interval: Duration,
 }
 

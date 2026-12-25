@@ -47,7 +47,7 @@ pub struct ServerConfig {
 
     /// Slow-start ramp window for freshly healthy backends (e.g. "45s").
     /// Only effective with `round_robin` / `least_conn`.
-    #[serde(default, with = "humantime_serde::option")]
+    #[serde(default, with = "crate::duration::option")]
     pub slow_start: Option<Duration>,
 
     /// Slow-start curve: 1.0 = linear, > 1.0 = softer start.

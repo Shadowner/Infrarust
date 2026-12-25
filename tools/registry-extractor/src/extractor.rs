@@ -124,7 +124,7 @@ pub async fn extract_registry_data(
                             format_version: 1,
                             protocol_version: protocol_version.0,
                             minecraft_version: protocol_version.name().to_string(),
-                            extraction_date: chrono::Utc::now().to_rfc3339(),
+                            extraction_date: jiff::Timestamp::now().to_string(),
                             known_packs_frame: collected_known_packs,
                             registry_frames: collected_registry_frames,
                         });

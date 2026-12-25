@@ -138,7 +138,7 @@ impl TestEnv {
             username: Username::new(username),
             display_name: DisplayName::new(username),
             password_hash,
-            registered_at: chrono::Utc::now(),
+            registered_at: jiff::Timestamp::now(),
             last_login: None,
             last_ip: None,
             login_count: 0,
@@ -164,7 +164,7 @@ impl TestEnv {
         let info = PremiumInfo {
             mojang_uuid: uuid::Uuid::from_u128(0xfeed),
             force_cracked,
-            first_premium_login: chrono::Utc::now(),
+            first_premium_login: jiff::Timestamp::now(),
             last_premium_login: None,
         };
         self.storage

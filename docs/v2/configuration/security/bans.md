@@ -59,7 +59,7 @@ Only the configured plugin can provide bans. Another plugin that tries is refuse
 
 ## Console commands
 
-Manage bans from the Infrarust console. Duration values use the `humantime` format: `30s`, `10m`, `2h`, `7d`, `1y`, or `permanent` (also `perm`).
+Manage bans from the Infrarust console. Duration values are written like `30s`, `10m`, `2h`, `7d`, `1y`, or `permanent` (also `perm`).
 
 ### ban
 

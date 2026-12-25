@@ -80,7 +80,7 @@ The table below shows which V1 top-level keys map to V2. Items marked **dropped*
 | `cache.status_ttl_seconds` | `[status_cache].ttl` | In seconds, same meaning |
 | `cache.max_status_entries` | `[status_cache].max_entries` | Same meaning |
 | `filters.rate_limiter.request_limit` | `[rate_limit].max_connections` | |
-| `filters.rate_limiter.window_length` | `[rate_limit].window` | humantime string |
+| `filters.rate_limiter.window_length` | `[rate_limit].window` | duration string |
 | `filters.ip_filter` | per-server `[ip_filter]` | Global IP filter moved to per-server config |
 | `filters.id_filter` | dropped | Not available in V2 |
 | `filters.name_filter` | dropped | Not available in V2 |
