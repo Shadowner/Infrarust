@@ -31,72 +31,72 @@ exclude = [
 ]
 
 [workspace.dependencies]
-tokio = { version = "1.53.1", features = ["net", "io-util", "sync", "time", "macros", "rt"] }
-tokio-util = { version = "0.7.19", features = ["codec"] }
+tokio = { version = "1.55.0", features = ["net", "io-util", "sync", "time", "macros", "rt"] }
+tokio-util = { version = "0.7.20", features = ["codec"] }
 tokio-stream = "0.1.19"
 
 # Serialization
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 serde_norway = "0.9.42"
-toml = "1.1.6"
-toml_edit = "0.25.15"
+toml = "1.2.3"
+toml_edit = "0.25.22"
 fastnbt = "2.6.3"
 
 # Data types
-bytes = "1.12.1"
-uuid = { version = "1.26.1", features = ["v3", "v4", "serde"] }
+bytes = "1.12.2"
+uuid = { version = "1.30.0", features = ["v3", "v4", "serde"] }
 jiff = { version = "1.1.1", default-features = false, features = ["std", "serde", "tz-system", "tzdb-zoneinfo", "tzdb-bundle-platform"] }
-ipnet = { version = "2.12.2", features = ["serde"] }
+ipnet = { version = "2.12.3", features = ["serde"] }
 
 # Error handling
-thiserror = "2.0.21"
-anyhow = "1.0.104"
+thiserror = "2.0.24"
+anyhow = "1.0.105"
 
 # Logging / Tracing
-tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter", "registry"] }
-tracing-appender = "0.2.5"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "registry"] }
+tracing-appender = "0.2.6"
 
 # Telemetry (OpenTelemetry)
-opentelemetry = { version = "0.33.0" }
-opentelemetry_sdk = { version = "0.33.0" }
-opentelemetry-otlp = { version = "0.33.0", features = ["grpc-tonic", "http-proto"] }
+opentelemetry = { version = "0.33.1" }
+opentelemetry_sdk = { version = "0.33.1" }
+opentelemetry-otlp = { version = "0.33.1", features = ["grpc-tonic", "http-proto"] }
 tracing-opentelemetry = { version = "0.34.0" }
 
 # CLI
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 comfy-table = { version = "8.0.1", features = ["tty"] }
-console = "0.16.6"
-dialoguer = "0.12.0"
+console = "0.16.8"
+dialoguer = "0.12.1"
 
 # Networking
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls","query", "json"] }
-socket2 = { version = "0.6.5", features = ["all"] }
+socket2 = { version = "0.6.7", features = ["all"] }
 ppp = "2.3.0"
 
 # Concurrency / State
-smallvec = "1.16.2"
+smallvec = "1.16.7"
 dashmap = "6.2.1"
 governor = "0.10.4"
-notify = "8.2.0"
+notify = "8.2.2"
 futures-util = "0.3.34"
 async-stream = "0.3.6"
 
 # Compression
-flate2 = "1.1.10"
-libdeflater = "1.26.1"
+flate2 = "1.1.11"
+libdeflater = "1.27.1"
 
 # Crypto (protocol)
-aes = "0.9.3"
+aes = "0.9.4"
 cfb8 = "0.9.1"
-cipher = "0.5.2"
+cipher = "0.5.3"
 rsa = { version = "0.10.0", features = ["pkcs1v15"] }
 md-5 = "0.11.0"
 sha1 = "0.11.0"
-sha2 = "0.11.0"
+sha2 = "0.11.3"
 hmac = "0.13.0"
-rand = "0.10.3"
+rand = "0.10.5"
 num-bigint = "0.5.1"
 base64 = "0.23.1"
 
@@ -110,7 +110,7 @@ tower = { version = "0.5.3", features = ["limit"] }
 tower-http = { version = "0.7.1", features = ["cors", "compression-gzip", "trace", "timeout"] }
 subtle = "2.6.1"
 time = { version = "0.3.55", features = ["formatting", "macros"] }
-rust-embed = { version = "8.12.0", features = ["interpolate-folder-path"] }
+rust-embed = { version = "8.14.0", features = ["interpolate-folder-path"] }
 mime_guess = "2.0.5"
 http-body-util = "0.1.5"
 
@@ -118,16 +118,16 @@ http-body-util = "0.1.5"
 bollard = "0.21.1"
 
 # Pattern matching
-wildmatch = "2.6.1"
+wildmatch = "2.7.0"
 
 # Platform-specific
-nix = { version = "0.31.3", features = ["fs", "net", "zerocopy"] }
+nix = { version = "0.31.4", features = ["fs", "net", "zerocopy"] }
 listenfd = "1.0.2"
 mimalloc = "0.1.52"
 
 # Testing
 tempfile = "3.27.0"
-command-fds = "0.3.3"
+command-fds = "0.3.4"
 rusty-fork = "0.3.1"
 
 # Benchmarking / load testing
@@ -165,16 +165,16 @@ wasmtime = { version = "52.0.1", default-features = false, features = [
 ] }
 wasmtime-wasi = { version = "52.0.1" }
 wasmtime-wasi-http = { version = "52.0.1", default-features = false, features = ["p2"] }
-hyper = { version = "1.11.1", default-features = false, features = ["client", "http1"] }
-http = "1.5.0"
-rustls = { version = "0.23.45", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
-tokio-rustls = { version = "0.26.5", default-features = false, features = ["aws_lc_rs", "tls12"] }
+hyper = { version = "1.13.1", default-features = false, features = ["client", "http1"] }
+http = "1.6.0"
+rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
 rustls-platform-verifier = "0.7.1"
-rcgen = { version = "0.14.10", default-features = false, features = ["ring", "pem"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["ring", "pem"] }
 
 # WASM plugin SDK (guest) + proc-macros
 wit-bindgen = "0.62.0"
-syn = { version = "3.0.6", features = ["full"] }
+syn = { version = "3.0.10", features = ["full"] }
 quote = "1.0.47"
 proc-macro2 = "1.0.107"
 
