@@ -123,11 +123,14 @@ async fn a_truncated_cache_entry_is_rebuilt() {
 async fn a_cache_entry_written_by_another_wasmtime_version_is_rebuilt() {
     let (_tmp, dir, cwasm, original) = staged_good_with_cache().await;
     let section = elf_section(&original, ".wasmtime.engine").expect("an engine section");
-    assert_eq!(&original[section.start..section.start + 4], b"\x00\x0249");
+    let version_start = section.start + 2;
+    let version_end = version_start + usize::from(original[section.start + 1]);
+    let version = std::str::from_utf8(&original[version_start..version_end]).unwrap();
+    assert_eq!(version.split('.').count(), 3, "{version}");
     let mut foreign = original.clone();
-    foreign[section.start + 2..section.start + 4].copy_from_slice(b"45");
+    foreign[version_end - 1] = if version.ends_with('9') { b'8' } else { b'9' };
     std::fs::write(&cwasm, &foreign).unwrap();
-    assert_rebuilt(&dir, &cwasm, &original, "wasmtime-45").await;
+    assert_rebuilt(&dir, &cwasm, &original, "other wasmtime patch").await;
 }
 
 fn le_u16(bytes: &[u8], at: usize) -> usize {
