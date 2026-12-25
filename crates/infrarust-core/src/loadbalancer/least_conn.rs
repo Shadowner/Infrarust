@@ -28,8 +28,8 @@ impl LoadBalancer for LeastConnections {
         &self,
         selectable: &[&'a BackendCandidate],
         mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
-        let scores: SmallVec<[f64; 4]> = selectable
+    ) -> SmallVec<&'a BackendCandidate, 4> {
+        let scores: SmallVec<f64, 4> = selectable
             .iter()
             .map(|c| {
                 (c.active_connections + 1) as f64 / effective_weight(c, self.slow_start.as_ref())
@@ -39,7 +39,7 @@ impl LoadBalancer for LeastConnections {
         let Some(min) = scores.iter().copied().reduce(f64::min) else {
             return SmallVec::new();
         };
-        let tied: SmallVec<[usize; 4]> = scores
+        let tied: SmallVec<usize, 4> = scores
             .iter()
             .enumerate()
             .filter(|(_, s)| **s == min)
@@ -52,7 +52,7 @@ impl LoadBalancer for LeastConnections {
         };
         let pick = tied[rotation % tied.len()];
 
-        let mut rest: SmallVec<[usize; 4]> = (0..selectable.len()).filter(|i| *i != pick).collect();
+        let mut rest: SmallVec<usize, 4> = (0..selectable.len()).filter(|i| *i != pick).collect();
         rest.sort_by(|a, b| {
             scores[*a]
                 .partial_cmp(&scores[*b])

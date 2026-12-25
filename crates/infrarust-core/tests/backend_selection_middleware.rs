@@ -147,7 +147,7 @@ impl LoadBalancer for CapturingLb {
         &self,
         selectable: &[&'a BackendCandidate],
         _mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
+    ) -> SmallVec<&'a BackendCandidate, 4> {
         selectable.iter().copied().collect()
     }
 
@@ -156,7 +156,7 @@ impl LoadBalancer for CapturingLb {
         &self,
         candidates: &'a [BackendCandidate],
         _mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
+    ) -> SmallVec<&'a BackendCandidate, 4> {
         self.calls.fetch_add(1, Ordering::SeqCst);
         *self.seen.lock().unwrap() = candidates.to_vec();
         candidates.iter().collect()
