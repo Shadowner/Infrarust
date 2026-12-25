@@ -47,7 +47,7 @@ jobs:
         uses: dtolnay/rust-toolchain@1.101.0
 
       - name: Install cargo-deny
-        uses: taiki-e/install-action@v2.87.21
+        uses: taiki-e/install-action@v2.91.8
         with:
           tool: cargo-deny
 
@@ -71,7 +71,7 @@ jobs:
           cargo fmt --manifest-path plugins/infrarust-plugin-stats/wasm/Cargo.toml -- --check
 
       - name: Rust Cache
-        uses: Swatinem/rust-cache@v2.9.2
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: |
             .
@@ -110,7 +110,7 @@ jobs:
           targets: wasm32-wasip2
 
       - name: Rust Cache
-        uses: Swatinem/rust-cache@v2.9.2
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           key: ${{ matrix.suite }}
 

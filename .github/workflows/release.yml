@@ -117,7 +117,7 @@ jobs:
           cd ..
 
       - name: Upload to release
-        uses: softprops/action-gh-release@v3.0.3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: v${{ needs.check-release.outputs.version }}
           name: v${{ needs.check-release.outputs.version }} - ${{ needs.check-release.outputs.commit_title }} 
@@ -148,7 +148,7 @@ jobs:
           uses: ./.github/actions/build-frontend
 
         - name: Install cargo-workspaces
-          uses: taiki-e/install-action@v2.87.21
+          uses: taiki-e/install-action@v2.91.8
           with:
             tool: cargo-workspaces
           
