@@ -24,7 +24,7 @@ permissions = ["plugin-messaging"]
 | `Messaging::register`, `unregister`, `channels`, `send_to_player`, `send_to_backend`, `send_to_server` | `Error` of kind `PermissionDenied`, `missing capability: plugin-messaging` |
 | `ctx.on::<PluginMessageEvent>(..)`, `ctx.on::<LoginPluginRequestEvent>(..)`, `ctx.on::<LoginPluginResponseEvent>(..)` | The subscription is refused with `PermissionDenied`; the handler never runs |
 
-The client state events (`PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`) and the `client_brand`, `settings` and `known_channels` fields of `PlayerInfo` only need the baseline capabilities.
+The client state events (`PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`, `PlayerChannelUnregisterEvent`) and the `client_brand`, `settings` and `known_channels` fields of `PlayerInfo` only need the baseline capabilities.
 
 The proxy reads plugin messages only for players on `offline` and `client_only` servers. In the forwarding modes (`passthrough`, `zero_copy`, `server_only`) it copies bytes: no `PluginMessageEvent` fires, and a send to such a player returns `InvalidState`. See [Capabilities](./capabilities).
 
@@ -242,6 +242,7 @@ The proxy keeps what the client said about itself and replays it to every server
 | `PlayerClientBrandEvent` | `player`, `brand` | The client sends a brand that differs from the last one |
 | `PlayerSettingsChangedEvent` | `player`, `settings` | The client sends settings that differ from the last ones |
 | `PlayerChannelRegisterEvent` | `player`, `channels`, `direction` | The client (`PacketDirection::Serverbound`) or the backend (`Clientbound`) registers channels |
+| `PlayerChannelUnregisterEvent` | `player`, `channels`, `direction` | The client (`PacketDirection::Serverbound`) or the backend (`Clientbound`) unregisters channels |
 
 These events are queued, not awaited: they can arrive after the player left. See [Client state](../dev/messaging#client-state) for what each field holds and when the proxy replays it.
 

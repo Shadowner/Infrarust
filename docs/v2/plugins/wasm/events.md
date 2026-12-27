@@ -152,6 +152,7 @@ The events arrive in the order described in the native [player lifecycle](../dev
 | `PlayerClientBrandEvent` | `player`, `brand` |
 | `PlayerSettingsChangedEvent` | `player`, `settings: ClientSettings` |
 | `PlayerChannelRegisterEvent` | `player`, `channels`, `direction: PacketDirection` |
+| `PlayerChannelUnregisterEvent` | `player`, `channels`, `direction: PacketDirection` |
 | `PlayerResourcePackStatusEvent` | `player`, `pack_id: Option<Uuid>`, `status: ResourcePackStatus`, `origin: ResourcePackOrigin` |
 | `BanIssuedEvent` | `entry: BanEntry`, `source: BanSource`, `silent` |
 | `BanRevokedEvent` | `entry: BanEntry`, `source: BanSource`, `silent` |

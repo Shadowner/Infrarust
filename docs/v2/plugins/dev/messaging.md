@@ -177,7 +177,8 @@ These are informational and [queued](./events#delivery): the proxy posts them an
 |-------|--------|-------------|
 | `PlayerClientBrandEvent` | `player`, `brand` | The client sends a brand that differs from the last one |
 | `PlayerSettingsChangedEvent` | `player`, `settings` | The client sends settings that differ from the last ones |
-| `PlayerChannelRegisterEvent` | `player`, `channels`, `direction` | The client (`PacketDirection::Serverbound`) or the backend (`Clientbound`) registers channels. Unregistrations post nothing |
+| `PlayerChannelRegisterEvent` | `player`, `channels`, `direction` | The client (`PacketDirection::Serverbound`) or the backend (`Clientbound`) registers channels. |
+| `PlayerChannelUnregisterEvent` | `player`, `channels`, `direction` | The client (`PacketDirection::Serverbound`) or the backend (`Clientbound`) unregisters channels. |
 
 ## Login plugin messages
 

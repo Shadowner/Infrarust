@@ -130,7 +130,7 @@ Every reason and message argument takes `impl Into<Component>`, so `deny("Banned
 | `LoginEvent` | allowed, denied | |
 | `CommandExecuteEvent` | allow, deny, modify, forward to backend | `chat-intercept` |
 | `LimboEnterEvent`, `LimboExitEvent` | none | |
-| `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`, `PlayerResourcePackStatusEvent` | none | |
+| `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`, `PlayerChannelUnregisterEvent`, `PlayerResourcePackStatusEvent` | none | |
 | `PluginMessageEvent` | forward, handled, replace | `plugin-messaging` |
 | `BanIssuedEvent`, `BanRevokedEvent` | none | |
 | `PluginEnabledEvent`, `PluginDisabledEvent` | none | |

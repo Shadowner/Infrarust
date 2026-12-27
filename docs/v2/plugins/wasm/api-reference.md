@@ -394,6 +394,7 @@ interface events {
         player-client-brand,
         player-settings-changed,
         player-channel-register,
+        player-channel-unregister,
         plugin-message,
         ban-issued,
         ban-revoked,
@@ -730,6 +731,12 @@ interface events {
         direction: packet-direction,
     }
 
+    record player-channel-unregister-event {
+        player: player-ref,
+        channels: list<string>,
+        direction: packet-direction,
+    }
+
     variant message-endpoint {
         client,
         backend(server-id),
@@ -950,6 +957,7 @@ interface events {
         player-client-brand(player-client-brand-event),
         player-settings-changed(player-settings-changed-event),
         player-channel-register(player-channel-register-event),
+        player-channel-unregister(player-channel-unregister-event),
         plugin-message(plugin-message-event),
         ban-issued(ban-issued-event),
         ban-revoked(ban-revoked-event),

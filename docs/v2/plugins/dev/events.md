@@ -962,10 +962,6 @@ Posted when the client sends its brand (`minecraft:brand`, `MC|Brand` before 1.1
 
 Posted when the client sends its settings (Client Information) and they differ from the last ones: at login and whenever the player changes an option. Informational and queued. Fields: `player`, `settings` (`ClientSettings`).
 
-### PlayerChannelRegisterEvent
-
-Posted when channels are registered on `minecraft:register` (`REGISTER` before 1.13). Informational and queued. Fields: `player`, `channels` (the names in the message), `direction` (`PacketDirection::Serverbound` when the client registered them, `Clientbound` when the backend did). Unregistrations post nothing.
-
 ```rust
 use infrarust_api::events::client::PlayerSettingsChangedEvent;
 
@@ -980,6 +976,14 @@ ctx.event_bus().subscribe::<PlayerSettingsChangedEvent, _>(EventPriority::NORMAL
 ```
 
 WASM plugins (contract 0.3.0) receive these events, and `PlayerInfo` carries `settings` and `known-channels`. Plugin messaging for WASM needs the [`plugin-messaging`](../wasm/capabilities) capability.
+
+### PlayerChannelRegisterEvent
+
+Posted when channels are registered on `minecraft:register` (`REGISTER` before 1.13). Informational and queued. Fields: `player`, `channels` (the names in the message), `direction` (`PacketDirection::Serverbound` when the client registered them, `Clientbound` when the backend did).
+
+### PlayerChannelUnregisterEvent
+
+Posted when channels are unregistered on `minecraft:unregister` (`REGISTER` before 1.13). Informational and queued. Fields: `player`, `channels` (the names in the message), `direction` (`PacketDirection::Serverbound` when the client registered them, `Clientbound` when the backend did).
 
 ## Resource pack and transfer events
 

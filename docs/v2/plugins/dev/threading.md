@@ -121,7 +121,7 @@ This gives two guarantees:
 
 In `offline` and `client_only`, the session also handles the game traffic, one packet at a time. `ChatMessageEvent`, `CommandExecuteEvent`, `PluginMessageEvent` and `RawPacketEvent` are awaited between two packets, and so are the limbo callbacks of a player in limbo: while your listener or callback runs, that player's session reads nothing more from the client or the backend. The player sees the delay. A plugin command the player types is the exception; it runs on the player's command queue, described below.
 
-A few player events are not fired from the session. `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent` and `PlayerResourcePackStatusEvent` go through the proxy event queue below: they keep their order among themselves, but not with the session's events, and they can arrive after the player's `DisconnectEvent`.
+A few player events are not fired from the session. `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`, `PlayerChannelUnregisterEvent` and `PlayerResourcePackStatusEvent` go through the proxy event queue below: they keep their order among themselves, but not with the session's events, and they can arrive after the player's `DisconnectEvent`.
 
 See [Delivery](./events#delivery) for the complete list and [Guarantees](./events#guarantees) for what holds at each step of a login.
 
