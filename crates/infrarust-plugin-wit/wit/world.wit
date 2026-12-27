@@ -1,4 +1,4 @@
-package infrarust:plugin@0.3.0;
+package infrarust:plugin@0.3.1;
 
 world plugin {
     import types;

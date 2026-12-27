@@ -5,7 +5,7 @@
 
 pub mod arena;
 
-pub const WORLD_VERSION: &str = "0.3.0";
+pub const WORLD_VERSION: &str = "0.3.1";
 
 pub const PACKAGE: &str = "infrarust:plugin";
 
@@ -15,7 +15,7 @@ pub const WIT_DIR: &str = "wit";
 mod tests {
     #![allow(clippy::unwrap_used)]
 
-    const FROZEN_WIT_HASH: u64 = 0x36ea_2f4d_ca72_ddb2;
+    const FROZEN_WIT_HASH: u64 = 0xd9d47baa16332229;
 
     fn fnv1a(hash: u64, bytes: &[u8]) -> u64 {
         bytes.iter().fold(hash, |hash, byte| {
