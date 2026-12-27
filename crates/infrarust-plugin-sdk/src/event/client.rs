@@ -49,6 +49,22 @@ guest_event!(PlayerChannelRegisterEvent, PlayerChannelRegister, |e| {
     }
 });
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct PlayerChannelUnregisterEvent {
+    pub player: PlayerRef,
+    pub channels: Vec<String>,
+    pub direction: PacketDirection,
+}
+
+guest_event!(PlayerChannelUnregisterEvent, PlayerChannelUnregister, |e| {
+    Self {
+        player: PlayerRef::from_wit(e.player),
+        channels: e.channels,
+        direction: PacketDirection::from_wit(e.direction),
+    }
+});
+
 pub use infrarust_plugin_common::enums::ResourcePackStatus;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

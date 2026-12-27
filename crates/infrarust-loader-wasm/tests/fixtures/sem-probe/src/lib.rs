@@ -606,6 +606,7 @@ fn dump(ctx: &Context) -> Result<(), PluginError> {
         PlayerClientBrandEvent,
         PlayerSettingsChangedEvent,
         PlayerChannelRegisterEvent,
+        PlayerChannelUnregisterEvent,
         PluginMessageEvent,
         BanIssuedEvent,
         BanRevokedEvent,

@@ -56,3 +56,25 @@ impl PlayerChannelRegisterEvent {
 crate::events::player_event!(PlayerChannelRegisterEvent);
 
 impl Event for PlayerChannelRegisterEvent {}
+
+
+#[non_exhaustive]
+pub struct PlayerChannelUnregisterEvent {
+    pub player: Arc<dyn Player>,
+    pub channels: Vec<String>,
+    pub direction: PacketDirection,
+}
+
+impl PlayerChannelUnregisterEvent {
+    pub fn new(player: Arc<dyn Player>, channels: Vec<String>, direction: PacketDirection) -> Self {
+        Self {
+            player,
+            channels,
+            direction,
+        }
+    }
+}
+
+crate::events::player_event!(PlayerChannelUnregisterEvent);
+
+impl Event for PlayerChannelUnregisterEvent {}

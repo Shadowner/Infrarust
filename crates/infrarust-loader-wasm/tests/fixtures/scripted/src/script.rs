@@ -35,6 +35,7 @@ pub enum EventName {
     PlayerClientBrand,
     PlayerSettingsChanged,
     PlayerChannelRegister,
+    PlayerChannelUnregister,
     PluginMessage,
     BanIssued,
     BanRevoked,
@@ -47,7 +48,7 @@ pub enum EventName {
 }
 
 impl EventName {
-    pub const ALL: [Self; 36] = [
+    pub const ALL: [Self; 37] = [
         Self::PreLogin,
         Self::PostLogin,
         Self::Disconnect,
@@ -75,6 +76,7 @@ impl EventName {
         Self::PlayerClientBrand,
         Self::PlayerSettingsChanged,
         Self::PlayerChannelRegister,
+        Self::PlayerChannelUnregister,
         Self::PluginMessage,
         Self::BanIssued,
         Self::BanRevoked,
@@ -115,6 +117,7 @@ impl EventName {
             Self::PlayerClientBrand => "player-client-brand",
             Self::PlayerSettingsChanged => "player-settings-changed",
             Self::PlayerChannelRegister => "player-channel-register",
+            Self::PlayerChannelUnregister => "player-channel-unregister",
             Self::PluginMessage => "plugin-message",
             Self::BanIssued => "ban-issued",
             Self::BanRevoked => "ban-revoked",

@@ -12,7 +12,7 @@ use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::ChatMessageEvent;
 use infrarust_api::events::claim::{LoginClaimEvent, RawConnectionEvent};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::CommandExecuteEvent;
 use infrarust_api::events::connection::{
@@ -237,7 +237,7 @@ async fn a_failing_handler_names_the_plugin_that_fired_the_event() {
 
 type Probe = (&'static str, fn() -> TypeId);
 
-const BUILTIN_NAMES: [Probe; 40] = [
+const BUILTIN_NAMES: [Probe; 41] = [
     ("PreLoginEvent", TypeId::of::<PreLoginEvent>),
     ("RawConnectionEvent", TypeId::of::<RawConnectionEvent>),
     ("LoginClaimEvent", TypeId::of::<LoginClaimEvent>),
@@ -308,6 +308,10 @@ const BUILTIN_NAMES: [Probe; 40] = [
     (
         "PlayerChannelRegisterEvent",
         TypeId::of::<PlayerChannelRegisterEvent>,
+    ),
+    (
+        "PlayerChannelUnregisterEvent",
+        TypeId::of::<PlayerChannelUnregisterEvent>,
     ),
     (
         "PlayerResourcePackStatusEvent",

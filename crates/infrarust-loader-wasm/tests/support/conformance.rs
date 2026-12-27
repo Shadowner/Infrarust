@@ -7,7 +7,7 @@ use infrarust_api::event::{ConnectionState, ResultedEvent};
 use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::{ChatMessageEvent, ChatMessageResult};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::{CommandExecuteEvent, CommandExecuteResult};
 use infrarust_api::events::connection::{
@@ -176,6 +176,7 @@ pub fn fields(event: EventName) -> Vec<String> {
         EventName::PlayerClientBrand => owned(&[id, "fabric"]),
         EventName::PlayerSettingsChanged => owned(&[id, "fr_fr", "12", "left"]),
         EventName::PlayerChannelRegister => owned(&[id, "test:echo,mod:b", "serverbound"]),
+        EventName::PlayerChannelUnregister => owned(&[id, "test:echo,mod:b", "serverbound"]),
         EventName::PluginMessage => owned(&[
             id,
             "backend:lobby",
@@ -640,6 +641,15 @@ pub async fn fire(bus: &EventBusImpl, event: EventName) -> Outcome {
         }
         EventName::PlayerChannelRegister => {
             bus.fire(PlayerChannelRegisterEvent::new(
+                session(),
+                vec!["test:echo".to_owned(), "mod:b".to_owned()],
+                PacketDirection::Serverbound,
+            ))
+            .await;
+            Outcome::same("none")
+        }
+        EventName::PlayerChannelUnregister => {
+            bus.fire(PlayerChannelUnregisterEvent::new(
                 session(),
                 vec!["test:echo".to_owned(), "mod:b".to_owned()],
                 PacketDirection::Serverbound,

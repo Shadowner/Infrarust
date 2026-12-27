@@ -6,7 +6,8 @@ use bytes::Bytes;
 use infrarust_api::error::PlayerError;
 use infrarust_api::event::{BoxFuture, EventPriority, PacketDirection};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::limbo::handler::{HandlerResult, LimboHandler};
 use infrarust_api::limbo::session::LimboSession;
@@ -219,11 +220,13 @@ enum Seen {
     Brand(String),
     Settings(ClientSettings),
     Channels(Vec<String>, PacketDirection),
+    ChannelsUnregistered(Vec<String>, PacketDirection),
 }
 
 fn watcher(tx: mpsc::UnboundedSender<Seen>) -> ScriptedPlugin {
     let brand = tx.clone();
     let settings = tx.clone();
+    let channels_unregister = tx.clone();
     ScriptedPlugin::new("watcher")
         .on::<PlayerClientBrandEvent>(EventPriority::NORMAL, move |event| {
             let _ = brand.send(Seen::Brand(event.brand.clone()));
@@ -233,6 +236,12 @@ fn watcher(tx: mpsc::UnboundedSender<Seen>) -> ScriptedPlugin {
         })
         .on::<PlayerChannelRegisterEvent>(EventPriority::NORMAL, move |event| {
             let _ = tx.send(Seen::Channels(event.channels.clone(), event.direction));
+        })
+        .on::<PlayerChannelUnregisterEvent>(EventPriority::NORMAL, move |event| {
+            let _ = channels_unregister.send(Seen::ChannelsUnregistered(
+                event.channels.clone(),
+                event.direction,
+            ));
         })
 }
 
@@ -273,6 +282,9 @@ async fn client_events_carry_the_client_state(version: ProtocolVersion) {
             Seen::Brand(value) => brand = Some(value),
             Seen::Settings(value) => settings = Some(value),
             Seen::Channels(value, direction) => channels = Some((value, direction)),
+            Seen::ChannelsUnregistered(_, _) => {
+                panic!("unexpected unregister event during initial state")
+            }
         }
     }
     assert_eq!(brand.as_deref(), Some("fabric"));
@@ -322,6 +334,13 @@ async fn client_events_carry_the_client_state(version: ProtocolVersion) {
         .send_frame(&to_backend(&unregister, ConnectionState::Play, version).unwrap())
         .await
         .unwrap();
+    match next(&mut rx).await {
+        Seen::ChannelsUnregistered(channels, direction) => {
+            assert_eq!(channels, vec!["mod:sync".to_string()]);
+            assert_eq!(direction, PacketDirection::Serverbound);
+        }
+        _ => panic!("expected the client's unregistration event"),
+    }
     session.chat("sync").await.unwrap();
     conn.chat_until("sync", T).await.unwrap();
     assert_eq!(player.known_channels(), vec!["infrarust:test".to_string()]);
