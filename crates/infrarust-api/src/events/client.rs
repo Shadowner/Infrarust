@@ -57,7 +57,6 @@ crate::events::player_event!(PlayerChannelRegisterEvent);
 
 impl Event for PlayerChannelRegisterEvent {}
 
-
 #[non_exhaustive]
 pub struct PlayerChannelUnregisterEvent {
     pub player: Arc<dyn Player>,

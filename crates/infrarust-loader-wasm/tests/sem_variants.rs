@@ -12,7 +12,9 @@ use infrarust_api::event::bus::{EventBus, EventBusExt};
 use infrarust_api::event::{EventPriority, ResultedEvent};
 use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::{ChatMessageEvent, ChatMessageResult};
-use infrarust_api::events::client::{PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerSettingsChangedEvent};
+use infrarust_api::events::client::{
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerSettingsChangedEvent,
+};
 use infrarust_api::events::command::{CommandExecuteEvent, CommandExecuteResult};
 use infrarust_api::events::connection::{
     ConnectCause, KickCause, KickedFromServerEvent, KickedFromServerResult, ServerPreConnectEvent,
@@ -373,7 +375,10 @@ async fn rare_variants_of_every_family_reach_the_guest_intact() {
         PacketDirection::Clientbound,
     ))
     .await;
-    expect_each(&dump.dumped("PlayerChannelUnregisterEvent"), &["Clientbound"]);
+    expect_each(
+        &dump.dumped("PlayerChannelUnregisterEvent"),
+        &["Clientbound"],
+    );
 
     bus.fire(PluginMessageEvent::new(
         steve(),

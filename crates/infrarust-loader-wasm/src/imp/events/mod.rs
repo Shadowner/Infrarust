@@ -23,7 +23,8 @@ use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::ChatMessageEvent;
 use infrarust_api::events::claim::{LoginClaimEvent, RawConnectionEvent};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::CommandExecuteEvent;
 use infrarust_api::events::connection::{

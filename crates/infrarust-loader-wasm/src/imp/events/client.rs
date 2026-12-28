@@ -1,6 +1,7 @@
 use infrarust_api::event::ResultedEvent;
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::resource_pack::{PlayerResourcePackStatusEvent, ResourcePackOrigin};
 use infrarust_api::events::transfer::{PreTransferEvent, PreTransferResult, TransferOrigin};

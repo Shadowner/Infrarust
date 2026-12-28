@@ -65,8 +65,8 @@ pub use chat::{ChatMessageEvent, ChatMessageResult, CommandExecuteEvent, Command
 pub use claim::{LoginClaimEvent, LoginClaimResult, RawConnectionEvent, RawConnectionResult};
 pub use client::{
     PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
-    PlayerResourcePackStatusEvent, PlayerSettingsChangedEvent, PreTransferEvent,
-    PreTransferResult, ResourcePackOrigin, ResourcePackStatus, TransferOrigin,
+    PlayerResourcePackStatusEvent, PlayerSettingsChangedEvent, PreTransferEvent, PreTransferResult,
+    ResourcePackOrigin, ResourcePackStatus, TransferOrigin,
 };
 pub use connection::{
     ConnectCause, KickCause, KickedFromServerEvent, KickedFromServerResult,
