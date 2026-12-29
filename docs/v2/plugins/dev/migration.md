@@ -231,7 +231,7 @@ What to do: rename `new_message` to `message`, wrap `Deny` reasons in `Some`, an
 | `ServerPostConnectEvent` | no | The server's `JoinGame` reached the client |
 | `LimboEnterEvent`, `LimboExitEvent` | no | A limbo stay, with its handlers, why it ended and where the player goes next |
 | `PluginMessageEvent` | yes | A plugin message on a channel a plugin registered |
-| `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent` | no | Client state changes |
+| `PlayerClientBrandEvent`, `PlayerSettingsChangedEvent`, `PlayerChannelRegisterEvent`, `PlayerChannelUnregisterEvent` | no | Client state changes |
 | `PreTransferEvent` | yes | A transfer to another host, from a plugin or a backend |
 | `PlayerResourcePackStatusEvent` | no | A client's answer to a resource pack |
 | `BanIssuedEvent`, `BanRevokedEvent` | no | A ban issued or revoked through the ban service |

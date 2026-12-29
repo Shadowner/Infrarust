@@ -33,7 +33,10 @@ pub mod transfer;
 pub use ban::{BanIssuedEvent, BanRevokedEvent};
 pub use chat::{ChatMessageEvent, ChatMessageResult};
 pub use claim::{LoginClaimEvent, LoginClaimResult, RawConnectionEvent, RawConnectionResult};
-pub use client::{PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent};
+pub use client::{
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
+};
 pub use command::{CommandExecuteEvent, CommandExecuteResult};
 pub use connection::{
     ConnectCause, KickCause, KickedFromServerEvent, KickedFromServerResult,

@@ -11,7 +11,8 @@ use infrarust_api::event::{
 use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::{ChatMessageEvent, ChatMessageResult};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::{CommandExecuteEvent, CommandExecuteResult};
 use infrarust_api::events::connection::{
@@ -541,6 +542,12 @@ fn subscribe(bus: &dyn EventBus, log: PathBuf, event: EventName, priority: u8, a
         }
         EventName::PlayerChannelRegister => {
             bus.subscribe(at, move |e: &mut PlayerChannelRegisterEvent| {
+                let id = e.player_id().as_u64().to_string();
+                seen.record(&[&id, &joined(e.channels.iter()), direction(e.direction)]);
+            })
+        }
+        EventName::PlayerChannelUnregister => {
+            bus.subscribe(at, move |e: &mut PlayerChannelUnregisterEvent| {
                 let id = e.player_id().as_u64().to_string();
                 seen.record(&[&id, &joined(e.channels.iter()), direction(e.direction)]);
             })

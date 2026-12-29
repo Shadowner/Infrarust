@@ -3,7 +3,8 @@ use std::sync::Arc;
 use bytes::Bytes;
 use infrarust_api::event::ResultedEvent;
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::messaging::{PluginMessageEvent, PluginMessageResult};
 use infrarust_api::events::packet::PacketDirection;
@@ -90,9 +91,17 @@ pub(crate) fn observe_client_message(
             ));
         }
     } else if is_unregister(raw) {
-        session
-            .client_state()
-            .remove_channels(&channels::parse_channels(&peeked.data));
+        let unregistered = channels::parse_channels(&peeked.data);
+        if !unregistered.is_empty() {
+            session.client_state().remove_channels(&unregistered);
+            if bus.has_listeners::<PlayerChannelUnregisterEvent>() {
+                bus.post(PlayerChannelUnregisterEvent::new(
+                    player(session),
+                    unregistered,
+                    PacketDirection::Serverbound,
+                ))
+            }
+        }
     }
 }
 
@@ -106,6 +115,14 @@ fn observe_backend_message(session: &Arc<PlayerSession>, bus: &EventBusImpl, pee
                 PacketDirection::Clientbound,
             ));
         }
+    } else if is_unregister(&peeked.channel) && bus.has_listeners::<PlayerChannelUnregisterEvent>()
+    {
+        let unregistered = channels::parse_channels(&peeked.data);
+        bus.post(PlayerChannelUnregisterEvent::new(
+            player(session),
+            unregistered,
+            PacketDirection::Clientbound,
+        ))
     }
 }
 

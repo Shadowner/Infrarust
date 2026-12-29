@@ -4,7 +4,8 @@ use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::ChatMessageEvent;
 use infrarust_api::events::claim::{LoginClaimEvent, RawConnectionEvent};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::CommandExecuteEvent;
 use infrarust_api::events::connection::{
@@ -63,6 +64,7 @@ pub static BUILTIN_EVENTS: &[TypeId] = &[
     TypeId::of::<PlayerClientBrandEvent>(),
     TypeId::of::<PlayerSettingsChangedEvent>(),
     TypeId::of::<PlayerChannelRegisterEvent>(),
+    TypeId::of::<PlayerChannelUnregisterEvent>(),
     TypeId::of::<PluginEnabledEvent>(),
     TypeId::of::<PluginDisabledEvent>(),
     TypeId::of::<ServiceProvidedEvent>(),

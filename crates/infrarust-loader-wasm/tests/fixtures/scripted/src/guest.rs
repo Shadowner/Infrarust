@@ -721,6 +721,16 @@ fn subscribe(ctx: &Context, event: EventName, priority: u8, action: Action) {
                 &action,
             );
         }),
+        EventName::PlayerChannelUnregister => ctx.on::<PlayerChannelUnregisterEvent>(at, move |e| {
+            let id = e.player.id.to_string();
+            let channels = joined(e.channels.iter());
+            seen(
+                event,
+                priority,
+                &[&id, &channels, direction(e.direction)],
+                &action,
+            );
+        }),
         EventName::PluginMessage => ctx.on::<PluginMessageEvent>(at, move |e| {
             let id = e.player.id.to_string();
             let source = match &e.source {

@@ -1,6 +1,7 @@
 use infrarust_api::event::ResultedEvent;
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::resource_pack::{PlayerResourcePackStatusEvent, ResourcePackOrigin};
 use infrarust_api::events::transfer::{PreTransferEvent, PreTransferResult, TransferOrigin};
@@ -39,6 +40,18 @@ impl WasmEvent for PlayerChannelRegisterEvent {
 
     fn to_wit(&self) -> we::Event {
         we::Event::PlayerChannelRegister(we::PlayerChannelRegisterEvent {
+            player: convert::player_ref(&*self.player),
+            channels: self.channels.clone(),
+            direction: convert::packet_direction_to_wit(self.direction),
+        })
+    }
+}
+
+impl WasmEvent for PlayerChannelUnregisterEvent {
+    const KIND: EventKind = EventKind::PlayerChannelUnregister;
+
+    fn to_wit(&self) -> we::Event {
+        we::Event::PlayerChannelUnregister(we::PlayerChannelUnregisterEvent {
             player: convert::player_ref(&*self.player),
             channels: self.channels.clone(),
             direction: convert::packet_direction_to_wit(self.direction),
@@ -166,6 +179,17 @@ mod tests {
         };
         assert_eq!(channels.channels, ["mod:a"]);
         assert_eq!(channels.direction, wt::PacketDirection::Clientbound);
+
+        let we::Event::PlayerChannelUnregister(channels) = PlayerChannelUnregisterEvent::new(
+            steve(),
+            vec!["mod:b".into()],
+            PacketDirection::Serverbound,
+        )
+        .to_wit() else {
+            panic!("channels are sent as player-channel-unregister");
+        };
+        assert_eq!(channels.channels, ["mod:b"]);
+        assert_eq!(channels.direction, wt::PacketDirection::Serverbound);
     }
 
     #[test]

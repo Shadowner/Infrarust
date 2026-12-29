@@ -23,7 +23,8 @@ use infrarust_api::events::ban::{BanIssuedEvent, BanRevokedEvent};
 use infrarust_api::events::chat::ChatMessageEvent;
 use infrarust_api::events::claim::{LoginClaimEvent, RawConnectionEvent};
 use infrarust_api::events::client::{
-    PlayerChannelRegisterEvent, PlayerClientBrandEvent, PlayerSettingsChangedEvent,
+    PlayerChannelRegisterEvent, PlayerChannelUnregisterEvent, PlayerClientBrandEvent,
+    PlayerSettingsChangedEvent,
 };
 use infrarust_api::events::command::CommandExecuteEvent;
 use infrarust_api::events::connection::{
@@ -220,6 +221,7 @@ pub(crate) fn visit_kind<V: EventVisitor>(kind: EventKind, visitor: V) -> Option
         EventKind::PlayerClientBrand => visitor.visit::<PlayerClientBrandEvent>(),
         EventKind::PlayerSettingsChanged => visitor.visit::<PlayerSettingsChangedEvent>(),
         EventKind::PlayerChannelRegister => visitor.visit::<PlayerChannelRegisterEvent>(),
+        EventKind::PlayerChannelUnregister => visitor.visit::<PlayerChannelUnregisterEvent>(),
         EventKind::PluginMessage => visitor.visit::<PluginMessageEvent>(),
         EventKind::BanIssued => visitor.visit::<BanIssuedEvent>(),
         EventKind::BanRevoked => visitor.visit::<BanRevokedEvent>(),
@@ -522,6 +524,7 @@ event_kinds! {
     PlayerClientBrand => "player-client-brand",
     PlayerSettingsChanged => "player-settings-changed",
     PlayerChannelRegister => "player-channel-register",
+    PlayerChannelUnregister => "player-channel-unregister",
     PluginMessage => "plugin-message",
     BanIssued => "ban-issued",
     BanRevoked => "ban-revoked",
