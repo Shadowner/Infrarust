@@ -2104,6 +2104,7 @@ dependencies = [
  "http-body-util",
  "infrarust-api",
  "infrarust-plugin-admin-api",
+ "infrarust-transport",
  "infrarust_config",
  "infrarust_protocol",
  "mime_guess",

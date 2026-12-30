@@ -21,6 +21,7 @@ workspace = true
 infrarust-api = { workspace = true }
 infrarust_config = { workspace = true }
 infrarust_protocol = { workspace = true }
+infrarust-transport = { workspace = true }
 
 axum = { workspace = true }
 tower = { workspace = true }
