@@ -70,7 +70,7 @@ jobs:
           context: .
           platforms: ${{ matrix.platform }}
           build-args: |
-            RUST_VERSION=1.100.1
+            RUST_VERSION=1.101.0
             ALPINE_VERSION=3.24
           tags: |
             ${{ steps.image.outputs.name }}
