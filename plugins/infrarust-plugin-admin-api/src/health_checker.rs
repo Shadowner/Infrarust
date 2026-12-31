@@ -1,6 +1,8 @@
+use std::net::{Ipv4Addr, SocketAddr};
 use std::time::{Duration, Instant};
 
 use infrarust_api::services::config_service::ServerConfig;
+use infrarust_config::{KeepaliveConfig, ServerAddress};
 use infrarust_protocol::codec::VarInt;
 use infrarust_protocol::io::{PacketDecoder, PacketEncoder};
 use infrarust_protocol::packets::Packet;
@@ -9,11 +11,11 @@ use infrarust_protocol::packets::status::{
     CPingResponse, CStatusResponse, SPingRequest, SStatusRequest,
 };
 use infrarust_protocol::version::{ConnectionState, ProtocolVersion};
+use infrarust_transport::{BackendConnector, ConnectionInfo};
 use serde::Deserialize;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 
-use crate::address::format_address;
 use crate::dto::server::{HealthCheckResponse, PlayerSampleResponse};
 use crate::util::now_iso8601;
 
@@ -23,33 +25,56 @@ const PROTOCOL_ID: i32 = 767;
 
 pub async fn check(config: &ServerConfig) -> HealthCheckResponse {
     let addr = match config.addresses.first() {
-        Some(a) => a,
+        Some(a) => ServerAddress {
+            host: a.host.clone(),
+            port: a.port,
+        },
         None => return HealthCheckResponse::error("No address configured"),
     };
 
-    let target = format_address(addr);
     let domain = config
         .domains
         .first()
         .map(|d| d.as_str())
         .unwrap_or(&addr.host);
 
-    match tokio::time::timeout(HEALTH_CHECK_TIMEOUT, ping(&target, domain, addr.port)).await {
-        Ok(Ok(result)) => result,
-        Ok(Err(e)) => HealthCheckResponse::error(&format!("Health check failed: {e}")),
-        Err(_) => HealthCheckResponse::error("Health check timed out (5s)"),
-    }
+    let ping = ping(&addr, domain, config.send_proxy_protocol);
+    let error = match tokio::time::timeout(HEALTH_CHECK_TIMEOUT, ping).await {
+        Ok(Ok(result)) => return result,
+        Ok(Err(e)) => format!("Health check failed: {e}"),
+        Err(_) => "Health check timed out (5s)".to_string(),
+    };
+    tracing::debug!(server = %config.id, address = %addr, %error, "backend health check failed");
+    HealthCheckResponse::error(&error)
 }
 
-async fn ping(target: &str, domain: &str, port: u16) -> Result<HealthCheckResponse, String> {
-    let mut stream = TcpStream::connect(target)
+async fn ping(
+    addr: &ServerAddress,
+    domain: &str,
+    send_proxy_protocol: bool,
+) -> Result<HealthCheckResponse, String> {
+    let local = SocketAddr::from((Ipv4Addr::LOCALHOST, 0));
+    let checker_info = ConnectionInfo {
+        peer_addr: local,
+        real_addr: None,
+        local_addr: local,
+        connected_at: tokio::time::Instant::now(),
+    };
+    let mut stream = BackendConnector::new(HEALTH_CHECK_TIMEOUT, KeepaliveConfig::default())
+        .connect_one(
+            addr,
+            HEALTH_CHECK_TIMEOUT,
+            send_proxy_protocol,
+            &checker_info,
+        )
         .await
-        .map_err(|e| format!("Connection refused: {e}"))?;
+        .map_err(|e| e.to_string())?
+        .into_stream();
 
     let handshake = SHandshake {
         protocol_version: VarInt(PROTOCOL_ID),
         server_address: domain.to_string(),
-        server_port: port,
+        server_port: addr.port,
         next_state: ConnectionState::Status,
         transfer: false,
     };

@@ -2,8 +2,11 @@
 
 use std::time::Duration;
 
+use infrarust_api::services::config_service::ServerConfig;
+use infrarust_api::types::{ServerAddress as ApiServerAddress, ServerId};
 use infrarust_config::ServerAddress;
 use infrarust_core::loadbalancer::BackendState;
+use infrarust_plugin_admin_api::health_checker;
 use infrarust_test_harness::{FakeBackend, ServerSpec, TestProxy};
 use toml::{Table, Value};
 
@@ -59,4 +62,23 @@ async fn status_probes_send_the_proxy_protocol_header_the_backend_requires() {
     );
 
     proxy.shutdown().await.unwrap();
+}
+
+#[tokio::test]
+async fn the_admin_api_health_check_sends_the_proxy_protocol_header_the_backend_requires() {
+    let backend = FakeBackend::builder()
+        .require_proxy_protocol()
+        .spawn()
+        .await
+        .unwrap();
+    let config = ServerConfig::new(ServerId::new("lobby"))
+        .addresses(vec![ApiServerAddress {
+            host: backend.addr().ip().to_string(),
+            port: backend.addr().port(),
+        }])
+        .send_proxy_protocol(true);
+
+    let result = health_checker::check(&config).await;
+
+    assert!(result.online, "{:?}", result.error);
 }
