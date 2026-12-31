@@ -5,6 +5,7 @@ use infrarust_api::services::ban_service::{
     BanEntry, BanRequest, BanService, BanSource, BanTarget, IpNet, UnbanRequest,
 };
 use infrarust_config::IdentityCheck;
+use jiff::Timestamp;
 
 use crate::console::ConsoleServices;
 use crate::console::commands::{args, usage};
@@ -369,7 +370,8 @@ fn reason_cell(ban: &BanEntry) -> Span {
 }
 
 fn timestamp(time: SystemTime) -> String {
-    humantime::format_rfc3339_seconds(time).to_string()
+    let time = Timestamp::try_from(time).unwrap_or(Timestamp::MAX);
+    format!("{time:.0}")
 }
 
 fn format_ban_target(target: &BanTarget) -> String {

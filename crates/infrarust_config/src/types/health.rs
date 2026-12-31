@@ -33,7 +33,7 @@ pub struct ActiveHealthConfig {
     pub kind: ProbeKind,
 
     /// How often ejected addresses are checked for probe eligibility.
-    #[serde(default = "defaults::unhealthy_interval", with = "humantime_serde")]
+    #[serde(default = "defaults::unhealthy_interval", with = "crate::duration")]
     pub unhealthy_interval: Duration,
 
     /// Also probe addresses that are currently healthy.
@@ -41,10 +41,10 @@ pub struct ActiveHealthConfig {
     pub probe_healthy: bool,
 
     /// Sweep interval when `probe_healthy` is set.
-    #[serde(default = "defaults::interval", with = "humantime_serde")]
+    #[serde(default = "defaults::interval", with = "crate::duration")]
     pub interval: Duration,
 
-    #[serde(default = "defaults::timeout", with = "humantime_serde")]
+    #[serde(default = "defaults::timeout", with = "crate::duration")]
     pub timeout: Duration,
 
     #[serde(default = "defaults::max_concurrent")]

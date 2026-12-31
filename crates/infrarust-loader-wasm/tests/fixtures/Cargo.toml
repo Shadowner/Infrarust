@@ -37,7 +37,7 @@ members = [
 ]
 
 [workspace.dependencies]
-wit-bindgen = "0.62.0"
+wit-bindgen = "0.64.1"
 wasip2 = "2.0.1"
 infrarust-plugin-sdk = { path = "../../../infrarust-plugin-sdk" }
 infrarust-plugin-macros = { path = "../../../infrarust-plugin-macros" }

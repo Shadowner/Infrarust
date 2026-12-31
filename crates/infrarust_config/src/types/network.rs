@@ -11,15 +11,15 @@ use crate::defaults;
 #[serde(deny_unknown_fields)]
 pub struct TimeoutConfig {
     #[serde(default = "defaults::connect_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub connect: Duration,
 
     #[serde(default = "defaults::read_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub read: Duration,
 
     #[serde(default = "defaults::write_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub write: Duration,
 }
 
@@ -30,12 +30,12 @@ pub struct TimeoutConfig {
 pub struct KeepaliveConfig {
     /// Idle duration before the first probe.
     #[serde(default = "defaults::keepalive_time")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub time: Duration,
 
     /// Interval between probes.
     #[serde(default = "defaults::keepalive_interval")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub interval: Duration,
 
     /// Number of failed probes before closing the connection.

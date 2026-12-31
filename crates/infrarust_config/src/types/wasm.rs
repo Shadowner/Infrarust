@@ -10,26 +10,26 @@ use crate::types::{WasmMount, WasmNetworkConfig};
 #[serde(deny_unknown_fields)]
 pub struct WasmConfig {
     #[serde(default = "defaults::wasm_epoch_tick")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub epoch_tick: Duration,
 
     #[serde(default = "defaults::wasm_memory_limit_mb")]
     pub memory_limit_mb: u32,
 
     #[serde(default = "defaults::wasm_cpu_budget")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub cpu_budget: Duration,
 
     #[serde(default = "defaults::wasm_codec_cpu_budget")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub codec_cpu_budget: Duration,
 
     #[serde(default = "defaults::wasm_host_call_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub host_call_timeout: Duration,
 
     #[serde(default = "defaults::wasm_max_call_duration")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub max_call_duration: Duration,
 
     #[serde(default = "defaults::wasm_queue_capacity")]
@@ -100,19 +100,19 @@ pub struct PluginWasmConfig {
     pub memory_limit_mb: Option<u32>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[serde(with = "humantime_serde::option")]
+    #[serde(with = "crate::duration::option")]
     pub cpu_budget: Option<Duration>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[serde(with = "humantime_serde::option")]
+    #[serde(with = "crate::duration::option")]
     pub codec_cpu_budget: Option<Duration>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[serde(with = "humantime_serde::option")]
+    #[serde(with = "crate::duration::option")]
     pub host_call_timeout: Option<Duration>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[serde(with = "humantime_serde::option")]
+    #[serde(with = "crate::duration::option")]
     pub max_call_duration: Option<Duration>,
 
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -165,7 +165,7 @@ impl PluginWasmConfig {
 macro_rules! overridable_config {
     (
         $global:ident / $plugin:ident {
-            $( $field:ident: $ty:ty = $default:path $(, with = $with:literal)?; )*
+            $( $field:ident: $ty:ty = $default:path $(, with = $with:literal / $with_option:literal)?; )*
         }
     ) => {
         #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -190,7 +190,7 @@ macro_rules! overridable_config {
         pub struct $plugin {
             $(
                 #[serde(default, skip_serializing_if = "Option::is_none")]
-                $(#[serde(with = $with)])?
+                $(#[serde(with = $with_option)])?
                 pub $field: Option<$ty>,
             )*
         }
@@ -209,9 +209,9 @@ macro_rules! overridable_config {
 overridable_config! {
     WasmRecoveryConfig / PluginWasmRecoveryConfig {
         max_restarts: u32 = defaults::wasm_recovery_max_restarts;
-        window: Duration = defaults::wasm_recovery_window, with = "humantime_serde";
-        backoff_initial: Duration = defaults::wasm_recovery_backoff_initial, with = "humantime_serde";
-        backoff_max: Duration = defaults::wasm_recovery_backoff_max, with = "humantime_serde";
+        window: Duration = defaults::wasm_recovery_window, with = "crate::duration" / "crate::duration::option";
+        backoff_initial: Duration = defaults::wasm_recovery_backoff_initial, with = "crate::duration" / "crate::duration::option";
+        backoff_max: Duration = defaults::wasm_recovery_backoff_max, with = "crate::duration" / "crate::duration::option";
     }
 }
 
@@ -245,9 +245,9 @@ impl WasmQuotasConfig {
 overridable_config! {
     WasmCodecQuarantineConfig / PluginWasmCodecQuarantineConfig {
         faults: u32 = defaults::wasm_codec_quarantine_faults;
-        window: Duration = defaults::wasm_codec_quarantine_window, with = "humantime_serde";
-        backoff_initial: Duration = defaults::wasm_codec_quarantine_backoff_initial, with = "humantime_serde";
-        backoff_max: Duration = defaults::wasm_codec_quarantine_backoff_max, with = "humantime_serde";
+        window: Duration = defaults::wasm_codec_quarantine_window, with = "crate::duration" / "crate::duration::option";
+        backoff_initial: Duration = defaults::wasm_codec_quarantine_backoff_initial, with = "crate::duration" / "crate::duration::option";
+        backoff_max: Duration = defaults::wasm_codec_quarantine_backoff_max, with = "crate::duration" / "crate::duration::option";
     }
 }
 

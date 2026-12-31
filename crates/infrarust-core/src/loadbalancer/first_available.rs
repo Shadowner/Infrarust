@@ -13,7 +13,7 @@ impl LoadBalancer for FirstAvailable {
         &self,
         selectable: &[&'a BackendCandidate],
         _mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
+    ) -> SmallVec<&'a BackendCandidate, 4> {
         selectable.iter().copied().collect()
     }
 }

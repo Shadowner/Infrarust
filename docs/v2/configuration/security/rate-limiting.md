@@ -32,7 +32,7 @@ All fields are optional. If you omit the entire `[rate_limit]` section, Infrarus
 | `status_max` | integer | `300` | Max status pings per IP in the window |
 | `status_window` | duration | `10s` | Time window for the status bucket |
 
-Duration values use the `humantime` format: `10s`, `1m`, `500ms`, `2m30s`.
+Duration values are written like `10s`, `1m`, `500ms`, `2m30s`.
 
 `max_connections` here counts login attempts over time. It is not the top-level `max_connections`, which caps open connections, nor `max_connections_per_ip`, which caps the connections one address holds at the same time. See [global configuration](../global).
 

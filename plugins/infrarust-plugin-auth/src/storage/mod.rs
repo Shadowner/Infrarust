@@ -2,8 +2,8 @@ pub mod json;
 
 use std::net::IpAddr;
 
-use chrono::{DateTime, Utc};
 use infrarust_api::event::BoxFuture;
+use jiff::Timestamp;
 
 use crate::account::{AuthAccount, PasswordHash, PremiumInfo, Username};
 use crate::error::AuthStorageError;
@@ -29,7 +29,7 @@ pub trait AuthStorage: Send + Sync {
         &self,
         username: &Username,
         ip: IpAddr,
-        now: DateTime<Utc>,
+        now: Timestamp,
     ) -> Result<(), AuthStorageError>;
 
     fn update_premium_info(

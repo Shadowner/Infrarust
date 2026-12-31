@@ -245,7 +245,7 @@ impl AuthHandler {
         let username = Username::new(&profile.username);
         let display_name = profile.username.clone();
         let mojang_uuid = profile.uuid;
-        let now = chrono::Utc::now();
+        let now = jiff::Timestamp::now();
 
         match self.storage.get_account(&username) {
             Ok(Some(existing)) => {
@@ -352,7 +352,7 @@ impl AuthHandler {
                     && let Err(e) = self.storage.update_last_login(
                         &username,
                         player.remote_addr().ip(),
-                        chrono::Utc::now(),
+                        jiff::Timestamp::now(),
                     )
                 {
                     tracing::error!("Last login update failed: {e}");
@@ -422,7 +422,7 @@ impl AuthHandler {
             username,
             display_name: DisplayName::new(session.profile().username.clone()),
             password_hash: Some(hash),
-            registered_at: chrono::Utc::now(),
+            registered_at: jiff::Timestamp::now(),
             last_login: None,
             last_ip: self
                 .player_registry
@@ -747,7 +747,7 @@ mod tests {
             &self,
             _: &Username,
             _: std::net::IpAddr,
-            _: chrono::DateTime<chrono::Utc>,
+            _: jiff::Timestamp,
         ) -> Result<(), AuthStorageError> {
             self.written()
         }

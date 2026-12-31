@@ -572,16 +572,16 @@ pub fn wasm_warnings(config: &ProxyConfig) -> Vec<String> {
             warnings.push(format!(
                 "{scope}: cpu_budget ({}) is longer than max_call_duration ({}); \
                  max_call_duration stops a busy guest call first",
-                humantime::format_duration(limits.cpu_budget),
-                humantime::format_duration(limits.max_call_duration)
+                crate::duration::format_duration(limits.cpu_budget),
+                crate::duration::format_duration(limits.max_call_duration)
             ));
         }
         if limits.codec_cpu_budget < tick {
             warnings.push(format!(
                 "{scope}: codec_cpu_budget ({}) is shorter than wasm.epoch_tick ({}); \
                  a codec filter call gets one tick",
-                humantime::format_duration(limits.codec_cpu_budget),
-                humantime::format_duration(tick)
+                crate::duration::format_duration(limits.codec_cpu_budget),
+                crate::duration::format_duration(tick)
             ));
         }
     }

@@ -481,7 +481,7 @@ mod tests {
 
         // Stale pipeline targets: they still point at the origin server.
         let stale_targets = BackendTargets {
-            addresses: smallvec::smallvec![origin_config.addresses[0].address.clone()],
+            addresses: smallvec::SmallVec::from([origin_config.addresses[0].address.clone()]),
         };
 
         let origin_address = origin_config.addresses[0].address.clone();

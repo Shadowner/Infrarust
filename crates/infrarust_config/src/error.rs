@@ -4,8 +4,7 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use humantime::format_duration;
-
+use crate::duration::format_duration;
 use crate::migrate::MigrationWarning;
 use crate::types::ProxyMode;
 use crate::validation::{

@@ -65,7 +65,7 @@ service_version = "2.0.0-beta.5"        # defaults to Infrarust's crate version
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `enabled` | bool | `true` | Enable metrics export. |
-| `export_interval` | duration | `"15s"` | How often metrics are pushed to the collector. Uses `humantime` format (`"15s"`, `"1m"`, etc.). |
+| `export_interval` | duration | `"15s"` | How often metrics are pushed to the collector. For example `"15s"`, `"1m"`. |
 
 ### `[telemetry.resource]`
 

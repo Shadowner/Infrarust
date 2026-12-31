@@ -21,7 +21,7 @@ max_entries = 1000
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ttl` | duration | `5s` | How long a cached response stays fresh. Uses `humantime` format (`5s`, `30s`, `2m`). |
+| `ttl` | duration | `5s` | How long a cached response stays fresh. For example `5s`, `30s`, `2m`. |
 | `max_entries` | integer | `1000` | Soft bound on cached server entries. The field is accepted and stored, but the internal cache does not currently enforce a hard eviction limit. |
 
 The `ttl` controls how often Infrarust actually connects to your backend for status. A 5-second TTL means at most one backend connection per server every 5 seconds, regardless of how many clients request status in that window.

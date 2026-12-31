@@ -512,10 +512,10 @@ async fn a_route_handoff_uses_the_addresses_already_picked_for_the_connection() 
     let Client { mut peer, mut ctx } = client().await;
     routed(&services, &mut ctx, "origin");
     ctx.backend_targets = Some(BackendTargets {
-        addresses: smallvec::smallvec![infrarust_config::ServerAddress {
+        addresses: smallvec::SmallVec::from([infrarust_config::ServerAddress {
             host: "127.0.0.1".into(),
             port: picked_addr.port(),
-        }],
+        }]),
     });
     ctx.buffered_data = BytesMut::from(&b"XFER"[..]);
     let task = spawn(

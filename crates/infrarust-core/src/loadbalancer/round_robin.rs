@@ -32,11 +32,11 @@ impl LoadBalancer for RoundRobin {
         &self,
         selectable: &[&'a BackendCandidate],
         mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
+    ) -> SmallVec<&'a BackendCandidate, 4> {
         let mut cw = lock(&self.state);
 
         let mut total = 0.0_f64;
-        let raised: SmallVec<[f64; 4]> = selectable
+        let raised: SmallVec<f64, 4> = selectable
             .iter()
             .map(|c| {
                 let eff = effective_weight(c, self.slow_start.as_ref());

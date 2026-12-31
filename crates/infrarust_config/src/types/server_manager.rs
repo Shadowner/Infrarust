@@ -57,18 +57,18 @@ pub struct LocalManagerConfig {
     pub ready_pattern: String,
     /// Timeout for graceful shutdown
     #[serde(default = "defaults::shutdown_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub shutdown_timeout: Duration,
     /// Idle duration before automatic shutdown (None = disabled)
     #[serde(default)]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration::option")]
     pub shutdown_after: Option<Duration>,
     /// Timeout for server startup
     #[serde(default = "defaults::start_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub start_timeout: Duration,
     #[serde(default = "defaults::poll_interval")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub poll_interval: Duration,
 }
 
@@ -81,13 +81,13 @@ macro_rules! rest_manager_config {
             pub api_key: String,
             pub server_id: String,
             #[serde(default)]
-            #[serde(with = "humantime_serde")]
+            #[serde(with = "crate::duration::option")]
             pub shutdown_after: Option<Duration>,
             #[serde(default = "defaults::start_timeout")]
-            #[serde(with = "humantime_serde")]
+            #[serde(with = "crate::duration")]
             pub start_timeout: Duration,
             #[serde(default = "defaults::poll_interval")]
-            #[serde(with = "humantime_serde")]
+            #[serde(with = "crate::duration")]
             pub poll_interval: Duration,
         }
     };

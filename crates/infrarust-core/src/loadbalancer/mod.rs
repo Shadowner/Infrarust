@@ -78,7 +78,7 @@ pub trait LoadBalancer: Send + Sync {
         &self,
         selectable: &[&'a BackendCandidate],
         mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]>;
+    ) -> SmallVec<&'a BackendCandidate, 4>;
 
     /// Returns the candidates in the order to try them.
     ///
@@ -97,7 +97,7 @@ pub trait LoadBalancer: Send + Sync {
         &self,
         candidates: &'a [BackendCandidate],
         mode: SelectionMode,
-    ) -> SmallVec<[&'a BackendCandidate; 4]> {
+    ) -> SmallVec<&'a BackendCandidate, 4> {
         let (selectable, last_resort) = split_health(candidates);
         let mut ordered = self.order_selectable(&selectable, mode);
         ordered.extend(last_resort);
@@ -121,12 +121,12 @@ pub trait AddressConnectionCount: Send + Sync {
 fn split_health(
     candidates: &[BackendCandidate],
 ) -> (
-    SmallVec<[&BackendCandidate; 4]>,
-    SmallVec<[&BackendCandidate; 4]>,
+    SmallVec<&BackendCandidate, 4>,
+    SmallVec<&BackendCandidate, 4>,
 ) {
     let mut healthy = SmallVec::new();
     let mut probing = SmallVec::new();
-    let mut unhealthy: SmallVec<[&BackendCandidate; 4]> = SmallVec::new();
+    let mut unhealthy: SmallVec<&BackendCandidate, 4> = SmallVec::new();
     for c in candidates {
         match c.state {
             BackendState::Healthy => healthy.push(c),

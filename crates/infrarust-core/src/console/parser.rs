@@ -27,7 +27,7 @@ pub fn parse_duration_arg(arg: &str) -> Result<Option<Duration>, String> {
         return Ok(None);
     }
 
-    humantime::parse_duration(arg)
+    infrarust_config::duration::parse_duration(arg)
         .map(Some)
         .map_err(|e| format!("Invalid duration '{arg}': {e}"))
 }

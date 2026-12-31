@@ -84,7 +84,7 @@ impl LegacyHello {
 
 #[derive(Debug, Clone)]
 pub struct BackendTargets {
-    pub addresses: SmallVec<[ServerAddress; 4]>,
+    pub addresses: SmallVec<ServerAddress, 4>,
 }
 
 impl BackendTargets {

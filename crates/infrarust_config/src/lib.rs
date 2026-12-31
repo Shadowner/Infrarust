@@ -2,6 +2,7 @@
 
 pub mod defaults;
 pub mod domain;
+pub mod duration;
 pub mod error;
 pub mod migrate;
 pub mod provider;

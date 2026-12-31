@@ -8,23 +8,23 @@ use crate::defaults;
 #[serde(deny_unknown_fields)]
 pub struct EventsConfig {
     #[serde(default = "defaults::event_handler_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub handler_timeout: Duration,
 
     #[serde(default = "defaults::event_slow_handler_threshold")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub slow_handler_threshold: Duration,
 
     #[serde(default = "defaults::event_packet_handler_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub packet_handler_timeout: Duration,
 
     #[serde(default = "defaults::event_disconnect_deadline")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub disconnect_deadline: Duration,
 
     #[serde(default = "defaults::event_transport_filter_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub transport_filter_timeout: Duration,
 }
 

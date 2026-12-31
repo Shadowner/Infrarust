@@ -19,7 +19,7 @@ pub struct BanConfig {
 
     /// Automatic purge interval for expired bans.
     #[serde(default = "defaults::ban_purge_interval")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub purge_interval: Duration,
 
     /// Enables the audit log (tracks ban/unban operations).
@@ -27,7 +27,7 @@ pub struct BanConfig {
     pub enable_audit_log: bool,
 
     #[serde(default = "defaults::ban_check_timeout")]
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "crate::duration")]
     pub check_timeout: Duration,
 }
 

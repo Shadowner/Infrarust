@@ -4,9 +4,9 @@ use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use chrono::{DateTime, Utc};
 use dashmap::DashMap;
 use infrarust_api::event::BoxFuture;
+use jiff::Timestamp;
 
 use crate::account::{AuthAccount, PasswordHash, PremiumInfo, Username};
 use crate::error::AuthStorageError;
@@ -143,7 +143,7 @@ impl AuthStorage for JsonFileStorage {
         &self,
         username: &Username,
         ip: IpAddr,
-        now: DateTime<Utc>,
+        now: Timestamp,
     ) -> Result<(), AuthStorageError> {
         if let Some(mut entry) = self.accounts.get_mut(username) {
             entry.last_login = Some(now);
@@ -195,7 +195,7 @@ mod tests {
             username: Username::new(name),
             display_name: DisplayName::new(name),
             password_hash: Some(PasswordHash::new("$argon2id$test")),
-            registered_at: Utc::now(),
+            registered_at: Timestamp::now(),
             last_login: None,
             last_ip: None,
             login_count: 0,

@@ -13,7 +13,7 @@ pub fn select_backend_addresses(
     load_balancer: &dyn LoadBalancer,
     counts: &dyn AddressConnectionCount,
     health: &dyn BackendHealthView,
-) -> SmallVec<[ServerAddress; 4]> {
+) -> SmallVec<ServerAddress, 4> {
     arrange(
         server,
         load_balancer,
@@ -28,7 +28,7 @@ pub fn peek_backend_addresses(
     load_balancer: &dyn LoadBalancer,
     counts: &dyn AddressConnectionCount,
     health: &dyn BackendHealthView,
-) -> SmallVec<[ServerAddress; 4]> {
+) -> SmallVec<ServerAddress, 4> {
     arrange(server, load_balancer, counts, health, SelectionMode::Peek)
 }
 
@@ -38,10 +38,10 @@ fn arrange(
     counts: &dyn AddressConnectionCount,
     health: &dyn BackendHealthView,
     mode: SelectionMode,
-) -> SmallVec<[ServerAddress; 4]> {
+) -> SmallVec<ServerAddress, 4> {
     // Shortcut: a single address -> nothing to balance.
     if let [only] = server.addresses.as_slice() {
-        return smallvec::smallvec![only.address.clone()];
+        return SmallVec::from([only.address.clone()]);
     }
 
     // Snapshot: config (weights) x connection counts x health view.
